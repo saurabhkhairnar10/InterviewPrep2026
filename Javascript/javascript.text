@@ -1,0 +1,381 @@
+1.What is the difference b/w Node JS & JavaScript?
+-JavaScript was built to be run on a browser console but,with time people wanted it to run on their OS as well.
+So, when it is on the browser, it is JavaScript, and when it is on the OS, it is Node Js.
+
+2.let, var, and const
+* var
+-reinitialize 
+e.g.  var a= 10;  var a=15;
+-global scope and ES5 feature
+-can access before declaration
+console.log(b);//undefined
+var b=10;
+
+* let
+-can not redeclare but reassign value
+-local scope and ES6 feature
+-can not access before declaration throws error.causes temporal Dead zone
+
+* const 
+-can not redeclare and reassign value
+-local scope and ES6 feature
+-can not access before declaration throws error.causes temporal Dead zone
+
+3. Temporal Dead Zone
+-time period between Accessing variable and its declaration
+-Accessing variable before its declaration.
+
+4.Higher Order Function
+-Function which accepts any other function as parameter or returns any other function
+e.g.
+
+function bakeCake(flavor,frostingCake){
+let cakeType= `it is ${flavor} cake`;
+
+let frostingCakeData = frostingCake(cakeType);
+
+return frostingCakeData;
+}
+
+function frostingCake(cakeType){
+return "Added cake Types as" + cakeType
+}
+
+const chocolateCake = bakeCake("chocolate",addFrosting);
+console.log(chocolateCake);
+
+
+5. Callback function and Callback hell
+-Function which accepts any other function as parameter or returns any other function know as Callback function
+-Callback functions are for performing Async operation
+e.g.
+Normal function
+const funcA = ()=>{
+setTimeout(()=>"Hello there",1000);   // The interpreter has to stop execution here for 1s and then move to the next instr.
+}
+const funcB = ()=>{
+console.log("Now this one");
+}
+funcA();
+// As funcA will take some time to execute, therefore the Interpreter
+// will add it in to the Event Queue, and move ahead. But the funcA
+// will never get executed, and as soon as the funcB will finish its
+// execution, the program will get terminated.
+funcB();
+
+e.g. Callback function example
+const funcA = (callback)=>{
+setTimeout(()=>{console.log("Hello there")},1000);
+callback();
+}
+const funcB = ()=>{
+console.log("Now this will get executed!");
+}
+funcA(funcB);
+
+
+- here function A has control function B ,Function C has control of function C.
+here if any one of function gets fail it throws error.
+-here function A has control on function B.
+- it gets complex if there are more functions
+-As applications grow, using multiple nested callbacks can become complex and hard to manage,
+ often referred to as "callback hell."
+
+
+6.Promise
+- it is javascript object which is responsible for eventual completion or failure of
+asynchronous operation.
+- Promise can have 3 states: pending,fullfilled,Rejected.
+let promise = new Promise((resolve,reject)=>{
+    let age =21;
+    if(age > 18){
+        resolve("Promise is resolved")
+    }else{
+       reject("Promise is rejected")
+    }
+})
+
+let result = prom
+  .then((res) => {
+    console.log("Resolved:3", res);
+    return `promise returned successfully, ${res}`;
+  })
+  .catch((error) => {
+    console.log("Rejected:", error);
+    return error;
+  })
+
+  console.log("promise:1", prom);
+  console.log("final:2", result);
+
+  // op:
+  // promise:1 Promise { 'promise is resolved' }
+  // final:2 Promise { <pending> }
+  // Resolved:3 promise is resolved
+
+  7.Promise methods
+  A. Promise.all()-It accepts array of promises but returns single promise as output
+  let promise1 = Promise.resolve("first promise");
+  let promise2 = new Promise((resolve,reject)=>{
+    let age = 25;
+    if(age>18){
+        setTimeout(()=>{
+            resolve("Promise is resolved");
+        },2000)
+    }else{
+        reject("Promise is rejected");
+    }
+  })
+  let promise3= new Promise((resolve,reject)=>{
+    let a=false;
+    if(!a){
+        resolve("promise is resolved for p3")
+    }else{
+        reject("Promise is rejected")
+    }
+  })
+
+  let result = Promise.all([promise1,promise2,promise3]).then((res)=>{console.log(res); return res; }).catch((err)=> {console.log(err)})
+
+  console.log("result",result);
+  //output
+  result Promise { <pending> }
+  Promise is rejected
+
+
+1B.Promise.allSettled =  It resolves or settles when all finish does not throw any error
+  let promise1 = Promise.resolve("first promise");
+  let promise2 = new Promise((resolve,reject)=>{
+    let age = 25;
+    if(age>18){
+        setTimeout(()=>{
+            resolve("Promise is resolved");
+        },2000)
+    }else{
+        reject("Promise is rejected");
+    }
+  })
+  let promise3= new Promise((resolve,reject)=>{
+    let a=false;
+    if(a){
+        resolve("promise is resolved for p3")
+    }else{
+        reject("Promise is rejected")
+    }
+  })
+
+  let result = Promise.allSettled([promise1,promise2,promise3]).then((res)=>{console.log(res); return res; }).catch((err)=> {console.log(err)})
+
+  console.log("result",result);
+
+  //output 
+  result Promise { <pending> }
+[
+  { status: 'fulfilled', value: 'first promise' },
+  { status: 'fulfilled', value: 'Promise is resolved' },
+  { status: 'rejected', reason: 'Promise is rejected' }
+]
+
+1C. Promise.race() resolves 1st settled successfully it reject or throw error when any one of gets reject
+let promise1 = Promise.reject("first promise");
+  let promise2 = new Promise((resolve,reject)=>{
+    let age = 25;
+    if(age>18){
+        setTimeout(()=>{
+            resolve("Promise is resolved");
+        },2000)
+    }else{
+        reject("Promise is rejected");
+    }
+  })
+  let promise3= new Promise((resolve,reject)=>{
+    let a=false;
+    if(!a){
+        resolve("promise is resolved for p3")
+    }else{
+        reject("Promise is rejected")
+    }
+  })
+
+  let result = Promise.race([promise1,promise2,promise3]).then((res)=>{console.log(res); return res; }).catch((err)=> {console.log(err)})
+
+  console.log("result",result);
+  //op
+//result Promise { <pending> }
+//first promise
+
+
+1D. Promise.any()-it resolves 1st success but throws error when all fails
+let promise1 = Promise.reject("first promise");
+  let promise2 = new Promise((resolve,reject)=>{
+    let age = 25;
+    if(age>18){
+        setTimeout(()=>{
+            resolve("Promise is resolved");
+        },2000)
+    }else{
+        reject("Promise is rejected");
+    }
+  })
+  let promise3= new Promise((resolve,reject)=>{
+    let a=false;
+    if(!a){
+        resolve("promise is resolved for p3")
+    }else{
+        reject("Promise is rejected")
+    }
+  })
+
+  let result = Promise.any([promise1,promise2,promise3]).then((res)=>{console.log(res); return res; }).catch((err)=> {console.log(err)})
+
+  console.log("result",result);
+  //op
+ // result Promise { <pending> }
+// promise is resolved for p3
+
+
+
+8.Shallow Copy Vs Deep Copy
+-https://medium.com/@sagarkarotia/shallow-deep-copy-javascript-e1e200d59178
+Shallow Copy- Shallow copy creates copy of object but does not refer Top Level elements(Primititive).
+It refers to nested level elements
+e.g1.
+const original = {
+  name: "Sagar",
+  address: { city: "Jaipur" }
+};
+
+const shallowCopy = { ...original };
+shallowCopy.name = "Shane warne";
+shallowCopy.address.city="Thane"
+console.log(original === shallowCopy); // ❌ false (different objects)
+console.log(original.address === shallowCopy.address); // ✅ true (same nested reference)
+console.log("shallow",shallowCopy,"original",original);
+
+e.g2.
+const original = [
+  { id: 1, name: "Sagar" },
+  { id: 2, name: "Raj" }
+];
+
+const shallowCopy = [...original];
+
+// Now change a nested property
+shallowCopy[0].name = "Aman";
+console.log(original[0].name); // ❗ "Aman" → changed in original too
+
+
+
+Deep Copy-
+Deep copy creates copy of object but does not refer Top Level elements(Primititive) as well as
+Nested level elements.
+
+e.g1.
+const original = {
+  name: "Sagar",
+  address: { city: "Jaipur" }
+};
+
+// ✅ Deep copy using JSON methods
+const deepCopy = JSON.parse(JSON.stringify(original));
+
+deepCopy.name = "Shane warne";
+deepCopy.address.city="Thane"
+console.log(original === deepCopy); // ❌ false (different objects)
+
+console.log(original.address === deepCopy.address); // ❌ false (nested object also copied)
+
+console.log("DeepCopy",deepCopy,"original",original);
+
+e.g2.
+const original = [
+  { id: 1, name: "Sagar" },
+  { id: 2, name: "Raj" }
+];
+
+const deepCopy = original.map(item => ({ ...item }));
+
+deepCopy[0].name = "Aman";
+
+console.log(original[0].name); // ✅ "Sagar" → original not affected
+console.log(deepCopy[0].name); // ✅ "Aman"
+
+eg.3 if u r using lodash
+const deepCopy = _.cloneDeep(original);
+
+
+9.Closure
+-function along with lexical scope bundled together to form a closure
+-Closure is created when function is defined inside another function.
+-here Inner function has access to outer function's variable
+e.g.1-
+function outerFunction() {
+   let outerVariable = 'I am from the outer function';
+    function innerFunction() {
+     console.log(outerVariable);
+   }    return innerFunction;
+ } 
+
+ // Create a closure by calling outerFunction 
+ let closure = outerFunction();
+  // Call the inner function (which has access to outerVariable) 
+  closure(); 
+// Output: "I am from the outer function"
+
+Applications of Closure
+-1A. Data Encapsulation and Data Privacy
+-count is a private variable accessible only within the closure returned by createCounter.
+ It cannot be directly modified or accessed from outside the closure.
+
+function createCounter(){
+    let count =0;
+
+return function(){
+    count++;
+    console.log("count",count);
+}
+
+}
+
+let counter = createCounter();
+counter(); // op: 1
+counter(); // op: 2
+
+
+e.g.2 
+function createBankAccount(initialBalance) {
+  let balance = initialBalance;
+
+  return {
+    deposit(amount) {
+      balance += amount;
+      console.log("Balance:", balance);
+    },
+    withdraw(amount) {
+      balance -= amount;
+      console.log("Balance:", balance);
+    }
+  };
+}
+
+const account = createBankAccount(1000);
+account.deposit(500);   // 1500
+account.withdraw(200);  // 1300
+
+-1B. Function factories
+-1C. Function Currying
+-A function with multiple arguments is transformed into a sequence of functions,
+ each taking one argument.
+ e.g1-
+ function add(a) {
+  return function(b) {
+    return function(c) {
+      return a + b + c;
+    };
+  };
+}
+let data = add(2)(3)(5);
+console.log("dat",data);
+
+10. Event Loop
+

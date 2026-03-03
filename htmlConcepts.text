@@ -1,0 +1,45 @@
+Refered below link for HTML preparation.
+https://dev.to/bugudiramu/most-asked-html-interview-questions-460d
+
+1.charset: Defines character encoding, e.g., <meta charset="UTF-8">.
+2. name and content: Used for metadata like authorship, such as <meta name="author" content="John Doe">.
+3. http-equiv: Sets HTTP response headers, like `.
+4. viewport: Specifies the viewport for responsive design, 
+
+5.how you can make a web page more accessible using HTML.
+-semantic HTML elements 
+-Provide alternative text for images and captions
+-form labels and input elements
+
+6.HTML data attributes (data-*)
+-store custom data on elements for web development
+
+7.HTML Inline vs. Block-Level Elements
+-Inline elements do not start on a new line and only occupy as much width as necessary, like the <span>
+-Block-level elements, on the other hand, begin on a new line and take up the full width of their parent container, like the <div> 
+
+8.Cross-Site Scripting (XSS)
+-it is a security vulnerability that occurs when an attacker injects malicious code into a website
+
+9.rel attribute work in HTML links
+-rel="stylesheet": Indicates that the linked document is a stylesheet.
+-rel="nofollow": Suggests search engines not to follow the link for ranking purposes.
+-rel="noopener": Advises the browser to open the linked page in a new tab without the window.opener relationship, enhancing security.
+-rel="canonical": Used to specify the preferred version of a page for search engines in cases of duplicate content.
+-rel="alternate": For indicating alternate language versions of a page, useful for internationalization.
+-rel="author": Links to the author's profile or page, often seen in blog posts or articles.
+-rel="prev" and rel="next": Used in pagination to connect a series of pages.
+
+10. <script>, <script async> and <script defer>
+-https://dev.to/fidalmathew/async-vs-defer-in-javascript-which-is-better-26gm
+
+11.Why is it generally a good idea to position CSS <link>s between <head></head> and JS <script>s just before </body>?
+- Link: Faster Page Loading & Access DOM Elements
+e.g
+<head>
+    <title>HTML Interview Questions</title>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+  </head>
+-For Script:
+-	End of <body> :Speed up page load by letting content render first.
+-   Inside <head> : Only for critical scripts or when using defer/async.
