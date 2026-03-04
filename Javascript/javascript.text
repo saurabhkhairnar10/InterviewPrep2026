@@ -377,5 +377,215 @@ account.withdraw(200);  // 1300
 let data = add(2)(3)(5);
 console.log("dat",data);
 
-10. Event Loop
+1D- Data Hiding
+// (with closures) -> put everything into a function
+function counter() {
+var count = 0;
+function increment(){
+count++;
+}
+}
+console.log(count); // this will give referenceError as count can't be
+accessed. So now we are able to achieve hiding of data
+
+10. Event Propagation
+-It is a process where event travels through DOM tree
+It has 3 phases
+
+1A- Event Capturing(Propagating to upward):
+- When event is triggered,it starts from Top Of DOM tree to Root Element.
+- It flow in downword direction.
+
+1B. Event Targeting:
+-It is place where event has to be triggered.
+
+1C. Event Bubbling(Propagating tp downward)
+- Here Event travels from bottom to up that is target element to Top of DOM tree.
+
+11. preventDefault() and stopPropagation();
+-1A: preventDefault():
+-event.preventDefault() is used when we need to handle form,stop reloading or stop scrolling
+- without preventDefault(), the form would submit and reload the page.
+-e.g
+<form id="myForm">
+  <input type="text" name="username" placeholder="Enter username" />
+  <button type="submit">Submit</button>
+</form>
+<script>
+document.getElementById('myForm').addEventListener('submit', function(event) {
+  event.preventDefault(); // stop the default page reload
+  alert('Form submission prevented! You can handle it with JS.');
+});
+</script>
+
+
+-1B: stopPropagation():
+-event.stopPropagation() is used to stop the event from bubbling up (or propagating) through the DOM.
+ and stop parent handler
+ e.g1
+ <div id="parentDiv" style="padding: 20px; background: #eee;">
+  <button id="childButton">Click Me</button>
+</div>
+<script>
+document.getElementById('parentDiv').addEventListener('click', function() {
+  alert('Parent DIV clicked!');
+});
+document.getElementById('childButton').addEventListener('click', function(event) {
+  event.stopPropagation(); // stop bubbling
+  alert('Button clicked, but parent will not be triggered!');
+});
+</script>
+
+//op
+//Button clicked, but parent will not be triggered!
+
+
+12. Event Delegation
+-https://mostafizur99.medium.com/mastering-event-bubbling-and-delegation-in-javascript-practical-examples-and-best-practice-fb30dbb826d9
+-it is technique to write cleaner and optimized code by using event bubbling
+e.g1-
+we have 3 buttons. Let's say we wanted to handle a click event on each button,
+ such that when it is clicked, the button's text is logged to the console.
+ We can implement that like this:
+<div>
+  <button>Button 1</button>
+  <button>Button 2</button>
+  <button>Button 3</button>
+</div>
+
+-logic using event bubbling only
+const buttons = document.querySelectorAll('button')
+
+buttons.forEach(button => {
+  button.addEventListener("click", (event) => {
+    console.log(event.target.innerText)
+  })
+})
+
+-logic using event Delegation with event bubbling
+const div = document.querySelector('div')
+
+div.addEventListener("click", (event) => {
+  if(event.target.tagName === 'BUTTON') {
+    console.log(event.target.innerText)
+  }
+})
+
+
+13. ES6 features
+- Arrow functions,
+- let, const
+- Destructuring
+- Temperal literals
+- spread & Rest operators
+- promises
+- Map,set
+
+14.Debounce & Throttle
+1A-Throttle
+- It will execute or call particular function or api after particular time interval
+- it controls rate of function execution
+- scrolling
+
+1B-Debounce
+-It will execute or call particularapi or function after particular event like user stops typing
+- It delays execution until event stops firing
+- typing in input field
+e.g.
+import lodash from lodash library
+import {useState,useMemo} from react;
+
+cosnt [value,setValue]=useState('');
+
+const InputWithDebouncedOnchange = () => {
+  const onChange: ChangeEventHandler<HTMLInputElement> = (e) => {
+    console.log("Changed value:", e.target.value);
+  };
+
+  const debouncedOnChange = debounce(onChange, 1000);
+
+  return <input onChange={debouncedOnChange} />;
+};
+
+const InputWithThrottledOnchange = () => {
+  const onChange: ChangeEventHandler<HTMLInputElement> = (e) => {
+    console.log("Changed value:", e.target.value);
+  };
+
+  const throttledOnChange = throttle(onChange, 1000);
+
+  return <input onChange={throttledOnChange} />;
+};
+
+
+<input type="text" onChange={InputWithThrottledOnchange} value={value} />
+<input type="text" onChange={InputWithThrottledOnchange} value={value} />
+
+
+15. Event Loop
+- As soon as code get exceuted global executioncontext is created.
+- call stack is also created
+- event loop helps to execute code in non blocking way.
+- event loop moniters call stack and queues.
+- here Macrotask queue has higher priority over microtask queue
+- MicroTask queue contain promises, async functionality, process.nextTick() and mutation observer
+
+
+
+16. Difference between run time and compile time error
+-Compile Time Error 
+- It occurs before execution
+- It checks syntax error
+- 
+
+-Run Time Error
+- It Occur while executing code
+- It check types or logical part 
+- It checks Type error
+
+
+17.diffrence between method and function in javascript
+-Method:
+-it belongs to object.
+- it is set as key inside an Object.
+- it is called by using ObjectName.methodName
+- e.g1let person = {
+  name: "Nomad",
+  greet: function() {
+    console.log(`Hello, my name is ${this.name}!`);
+  }
+};
+
+person.greet(); // Outputs: "Hello, my name is Nomad!"
+
+
+e.g2
+let counter = {
+  value: 0,
+  increment: function () {
+    this.value += 1;
+  },
+  decrement: function () {
+    this.value -= 1;
+  }
+};
+
+console.log(counter.value); // Outputs: 0
+counter.increment();
+console.log(counter.value); // Outputs: 1
+counter.decrement();
+console.log(counter.value); // Outputs: 0
+
+
+-Function:
+- It is start with name function.
+- It is called by using function name
+- e.g.
+function helloWorld() {
+  console.log('hello world');
+}
+helloWorld();      
+
+
+18. 
 
