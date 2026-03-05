@@ -239,6 +239,10 @@ let promise1 = Promise.reject("first promise");
 -https://medium.com/@sagarkarotia/shallow-deep-copy-javascript-e1e200d59178
 Shallow Copy- Shallow copy creates copy of object but does not refer Top Level elements(Primititive).
 It refers to nested level elements
+-ways to create shallowCopy
+8A1- spread operator
+8A2- Object.assign({},obj)
+8A3- Object.create()
 e.g1.
 const original = {
   name: "Sagar",
@@ -269,6 +273,15 @@ console.log(original[0].name); // ❗ "Aman" → changed in original too
 Deep Copy-
 Deep copy creates copy of object but does not refer Top Level elements(Primititive) as well as
 Nested level elements.
+-ways to create DeepCopy
+8B1- By using JSON.parse()
+ JSON.parse(JSON.stringify(Obj))
+
+8B2- structured clone
+e.g - const deepCopy = structuredClone(originalObject);
+
+8B3 - by using lodash library
+const deepCopy = _.cloneDeep(originalObject);
 
 e.g1.
 const original = {
@@ -587,5 +600,79 @@ function helloWorld() {
 helloWorld();      
 
 
-18. 
+18. Object & ways to create Object in JS
+18A.Object- it is used to store data in key-value pair.
+18B. Ways to create Object in JS
+-18B1. Object literals
+e.g1
+let emp={
+   age:22,
+   name:'Saurabh',
+   address:{
+    lane:'ramdaswadi',
+    city:'kalyan',
+    pincode:421301
+   }
+}
+
+eg2
+// program to create JavaScript object using object literal
+const person = { 
+    name: 'John',
+    age: 20,
+    hobbies: ['reading', 'games', 'coding'],
+    greet: function() {
+        console.log('Hello everyone.');
+    },
+    score: {
+        maths: 90,
+        science: 80
+    }
+};
+
+console.log(typeof person); // object
+
+// accessing the object value
+console.log(person.name); // John
+console.log(person.hobbies[0]);  // reading
+person.greet(); // Hello everyone
+console.log(person.score.maths);  // 90
+
+
+18B2- by using new keyword 
+
+cosnt person = new Object({
+     name: 'John',
+    age: 20,
+    hobbies: ['reading', 'games', 'coding'],
+    greet: function() {
+        console.log('Hello everyone.');
+    },
+    score: {
+        maths: 90,
+        science: 80
+    }
+})
+
+console.log(typeof person); // object
+
+// accessing the object value
+console.log(person.name); // John
+console.log(person.hobbies[0]);  // reading
+person.greet(); // Hello everyone
+console.log(person.score.maths);  // 90
+
+18B3- By using create keyword
+
+const person = Object.create({
+    name: 'Saurabh',
+    age: 30
+})
+
+
+19. prototype
+-It allows to shared properties or methods among other instances of object
+
+
+
 
